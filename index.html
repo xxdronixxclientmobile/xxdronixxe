@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>XxdronixX | Client Mobile</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" id="siteLogoBox">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF29E1" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+      </div>
+      <div>
+        <div class="brand-title"><span class="accent">XxdronixX</span> | Client Mobile</div>
+        <div class="brand-sub"><span class="dot-live dot-warn" id="connDot"></span><span id="connStatus">Syncing...</span></div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="btnAccount" title="Account">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </button>
+      <a class="icon-btn" href="mailto:rodnrodn477@gmail.com" title="Support">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      </a>
+      <button class="icon-btn" id="btnOpenChat" title="Orders">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span class="badge-count" id="orderBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1><span>XxdronixX</span> | Client Mobile</h1>
+      <p id="heroDesc">Welcome to the server. Browse the catalog, pick what you want, and place your order.</p>
+    </div>
+    <div class="hero-links">
+      <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://chat.whatsapp.com/HPGBLeHuc6kGNwaqn1K79Q?s=cl&p=a&iam=2" id="btnWhatsappGroup">WhatsApp Group</a>
+      <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb9UXGAGzzKSntfuZJ2B" id="btnWhatsappChannel">Community Channel</a>
+    </div>
+  </section>
+
+  <section class="action-strip">
+    <div class="strip-tag">
+      <span id="roleLabel">Showcase</span>
+    </div>
+    <div class="strip-controls">
+      <button class="btn btn-primary btn-sm hide" id="btnNewPost">Post Item</button>
+      <button class="btn btn-ghost btn-sm hide" id="btnSetLogo">Change Logo</button>
+      <button class="btn btn-ghost btn-sm" id="btnOpenChat2">Sales / Codes</button>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2 id="catalogTitle">Catalog</h2>
+    <span class="count-pill" id="postCount">0 items</span>
+  </div>
+
+  <main class="grid" id="productGrid">
+    <div class="empty-state">Loading...</div>
+  </main>
+
+  <footer class="footer">
+    <div><span id="supportLabel">Support</span>: <a href="mailto:rodnrodn477@gmail.com">rodnrodn477@gmail.com</a></div>
+    <div><span id="accountLabelFooter">Account</span>: <span id="activeIdentityLabel">-</span></div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="modalAccount">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="accountModalTitle">Your Account</h3>
+      <button class="icon-btn" data-close="modalAccount">X</button>
+    </div>
+    <form id="formAccount">
+      <div class="field">
+        <label id="accountEmailLabel">Your Gmail</label>
+        <input type="email" id="accountEmailInput" required placeholder="youremail@gmail.com">
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;" id="btnSaveAccount">Save</button>
+        <button type="button" class="btn btn-ghost" id="btnLogoutEmail">Clear</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalPost">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalPostTitle">Post Item</h3>
+      <button class="icon-btn" data-close="modalPost">X</button>
+    </div>
+    <form id="formPost">
+      <input type="hidden" id="postId">
+      <div class="field">
+        <label id="lblPostLogo">1. Image / Logo (URL or file)</label>
+        <input type="text" id="postLogo" placeholder="https://...">
+        <input type="file" id="postLogoFile" accept="image/*" style="margin-top:6px;">
+      </div>
+      <div class="field">
+        <label id="lblPostPrice">2. Price</label>
+        <input type="text" id="postPrice" inputmode="decimal" required placeholder="R$ 25,00">
+      </div>
+      <div class="field">
+        <label id="lblPostLink">3. Product link</label>
+        <input type="url" id="postLink" required placeholder="https://...">
+      </div>
+      <div class="field">
+        <label id="lblPostTitle">4. Title</label>
+        <input type="text" id="postTitle" required placeholder="Product name">
+      </div>
+      <div class="field">
+        <label id="lblPostSeller">5. Seller Gmail</label>
+        <input type="email" id="postSellerEmail" required placeholder="seller@gmail.com">
+      </div>
+      <div class="field">
+        <label id="lblMethods">6. Payment methods (pick 1, 2 or all 3)</label>
+        <div class="method-toggles">
+          <label class="method-check"><input type="checkbox" id="allowPix" checked> Pix</label>
+          <label class="method-check"><input type="checkbox" id="allowPaypal" checked> PayPal</label>
+          <label class="method-check"><input type="checkbox" id="allowGiftCard" checked> Gift Card</label>
+        </div>
+      </div>
+      <div class="field" id="grpPixKey">
+        <label id="lblPixKey">7. Pix key (optional)</label>
+        <input type="text" id="postPixKey" placeholder="pix@example.com">
+      </div>
+      <div class="field" id="grpPaypalLink">
+        <label id="lblPaypalLink">8. PayPal link (optional)</label>
+        <input type="text" id="postPaypalLink" placeholder="https://paypal.me/yourname">
+      </div>
+      <button class="btn btn-primary" type="submit" style="width:100%;" id="btnPublishPost">Publish</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalLogo">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="logoModalTitle">Panel Logo</h3>
+      <button class="icon-btn" data-close="modalLogo">X</button>
+    </div>
+    <form id="formLogo">
+      <div class="field">
+        <label id="lblSiteLogo">URL or file</label>
+        <input type="text" id="siteLogoUrl" placeholder="https://...">
+        <input type="file" id="siteLogoFile" accept="image/*" style="margin-top:6px;">
+      </div>
+      <button class="btn btn-primary" type="submit" style="width:100%;" id="btnSaveLogo">Save Logo</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBuy">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="buyHeader">Choose Payment</h3>
+      <button class="icon-btn" data-close="modalBuy">X</button>
+    </div>
+    <div id="buyStep1">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;" id="buyProductInfo"></p>
+      <div class="pay-methods" id="buyPayMethods"></div>
+    </div>
+    <form id="buyStep2" class="hide" novalidate>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;"><span id="lblMethodPrefix">Method</span>: <strong style="color:var(--accent);" id="chosenMethodLabel"></strong></p>
+      <div class="notice-box" id="paymentInstructionsBox"></div>
+      <div id="paypalActionRow" class="hide" style="margin-bottom:12px;">
+        <a class="btn btn-ghost btn-sm" id="btnOpenPaypal" target="_blank" rel="noopener" style="width:100%;">PayPal</a>
+      </div>
+      <div class="field">
+        <label id="lblBuyerEmail">Your Gmail</label>
+        <input type="email" id="buyerEmail" required placeholder="youremail@gmail.com">
+      </div>
+      <div class="field">
+        <label id="couponLabel">Code</label>
+        <input type="text" id="buyerCoupon" autocomplete="off" spellcheck="false" required>
+        <div class="field-hint">
+          <span id="couponHintText"></span>
+          <span id="couponCounter">0 / 0</span>
+        </div>
+        <div class="field-error hide" id="couponError"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-ghost" id="btnBackStep1">Back</button>
+        <button type="submit" class="btn btn-primary" style="flex:1;" id="btnSubmitOrder">Submit Order</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalChat">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="chatTitle">Sales / Codes</h3>
+      <button class="icon-btn" data-close="modalChat">X</button>
+    </div>
+    <div class="order-list" id="orderList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
